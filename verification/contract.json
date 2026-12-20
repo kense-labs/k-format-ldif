@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 2849 LDIF 目录记录解析器，解析多条 dn:/attr: 记录块（按空行分隔）与 # 注释，拒绝缺失 dn: 首行的畸形记录。",
+  "domain": "覆盖单/多条目、注释行、缺失 dn: 与非法属性行共 24 组样本。",
+  "mutant": [
+    "if cur_dn_ok == false {",
+    "if cur_dn_ok == false && false {"
+  ]
+}
