@@ -1,7 +1,7 @@
 namespace format_ldif;
 
 import std;
-import .internal.core;
+import .internal.format_ldif_core;
 
 struct LdifStats {
     entry_count: i64      = 0,
@@ -21,7 +21,7 @@ fn read_entries(src: const u8[:], out: LdifStats&) -> i64 {
     var cur_dn_ok = false;
 
     for raw in split(src, '\n') {
-        let line = core::strip_cr(raw);
+        let line = format_ldif_core::strip_cr(raw);
         if line.len == 0 {
             if in_entry {
                 if cur_dn_ok == false {
