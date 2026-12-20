@@ -9,5 +9,11 @@ fn main() {
 
     let rc_nd = format_ldif::read_entries("cn: NoDN\n\n", st);
     assert(rc_nd == 1 && format_ldif::ldif_diagnostic(rc_nd) == "missing_dn");
+
+    // CRLF EOF entry, EOF missing DN, malformed attribute & diagnostic
+    assert(format_ldif::read_entries("dn: cn=A\r\ncn: A", st) == 0 && st.entry_count == 1);
+    assert(format_ldif::read_entries("cn: NoDN", st) == 1);
+    let rc_m = format_ldif::read_entries("nocolon\n", st);
+    assert(rc_m == 2 && format_ldif::ldif_diagnostic(rc_m) == "malformed_attribute");
     print("E2E OK");
 }
