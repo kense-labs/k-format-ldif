@@ -1,6 +1,6 @@
 # k-format-ldif
 
-K0354 · 目录记录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0354 · 目录记录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 2849 LDIF 目录记录解析器，解析多条 dn:/attr: 记录块（按空行分隔）与 # 注释，拒绝缺失 dn: 首行的畸形记录。
 
@@ -11,7 +11,7 @@ RFC 2849 LDIF 目录记录解析器，解析多条 dn:/attr: 记录块（按空�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import format_ldif;`：
 
 ```sh
-k add kense-labs/k-format-ldif --version "^0.1.0"
+k add kense-labs/k-format-ldif --version "^0.1.1"
 k lock
 k audit
 ```
