@@ -37,4 +37,10 @@ fn main() {
             }
         }
     }
+
+    var v: u8[..127] = "";
+    let ok_a = format_ldif::get_attr("dn: cn=u\nmail: u@k.dev\n", "mail", v);
+    var w: u8[..127] = "";
+    let rcw = format_ldif::write_attr("mail", v[..], w);
+    law(idx, true, ok_a && rcw == 0, w[..] == "mail: u@k.dev\n" && format_ldif::is_base64_attr("cn:: Um95") && !format_ldif::is_base64_attr(w[..]));
 }

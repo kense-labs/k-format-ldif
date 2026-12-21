@@ -3,8 +3,11 @@
 建议导入名为 `format_ldif`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_entries(input, options) -> Result
-ldif_diagnostic(error) -> Diagnostic
+read_entries(src, out) -> i64
+get_attr(src, attr_name, out) -> bool
+write_attr(name, val, out) -> i64
+is_base64_attr(line) -> bool
+ldif_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

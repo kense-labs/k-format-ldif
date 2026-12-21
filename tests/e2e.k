@@ -15,5 +15,15 @@ fn main() {
     assert(format_ldif::read_entries("cn: NoDN", st) == 1);
     let rc_m = format_ldif::read_entries("nocolon\n", st);
     assert(rc_m == 2 && format_ldif::ldif_diagnostic(rc_m) == "malformed_attribute");
+
+    // get_attr, write_attr, is_base64_attr
+    var v: u8[..127] = "";
+    assert(format_ldif::get_attr(ldif, "mail", v) && v[..] == "r@k.dev");
+    assert(!format_ldif::get_attr(ldif, "missing", v));
+    var line_buf: u8[..127] = "";
+    assert(format_ldif::write_attr("cn", "Roy", line_buf) == 0 && line_buf[..] == "cn: Roy\n");
+    assert(format_ldif::is_base64_attr("cn:: Um95"));
+    assert(!format_ldif::is_base64_attr("cn: Roy"));
+
     print("E2E OK");
 }

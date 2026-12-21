@@ -2,6 +2,13 @@
 
 All notable changes to `k-format-ldif` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `get_attr(src, attr_name, out)`: extract the first matching attribute value from an LDIF stream.
+- `write_attr(name, val, out)`: serialize a single `name: val\n` LDIF attribute line.
+- `is_base64_attr(line)`: detect `::` base64-encoded LDIF attribute lines.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
