@@ -9,7 +9,7 @@ struct LdifStats {
     first_dn:    u8[..63] = "",
 }
 
-fn ldif_diagnostic(rc: i64) -> const u8[:] {
+inline fn ldif_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_dn"; }
     return "malformed_attribute";
